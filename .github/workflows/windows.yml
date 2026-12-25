@@ -29,7 +29,7 @@ jobs:
       fail-fast: false
       matrix:
         ghc: ["9.10.3", "9.14.2"]
-        ql: ["1.43", "1.44"]
+        ql: ["1.43", "1.44.1"]
 
     env:
       QL_VERSION: ${{ matrix.ql }}
@@ -64,15 +64,15 @@ jobs:
         id: msys2
         uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: true
           install: >-
-            mingw-w64-x86_64-boost
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-ninja
+            mingw-w64-ucrt-x86_64-boost
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
 
       # WINDOWS.md Step 1: expose only Boost's headers, not all of
-      # mingw64/include -- MSYS2's math.h/stdlib.h shadow libc++'s and produce
+      # ucrt64/include -- MSYS2's math.h/stdlib.h shadow libc++'s and produce
       # std::isnan/std::abs overload-resolution errors deep inside QuantLib.
       - name: Expose Boost headers only
         shell: cmd
@@ -80,7 +80,7 @@ jobs:
           MSYS2_ROOT: ${{ steps.msys2.outputs.msys2-location }}
         run: |
           mkdir "%BOOST_INC%"
-          mklink /J "%BOOST_INC%\boost" "%MSYS2_ROOT%\mingw64\include\boost"
+          mklink /J "%BOOST_INC%\boost" "%MSYS2_ROOT%\ucrt64\include\boost"
 
       - name: Cache built QuantLib
         id: cache-ql
@@ -106,7 +106,7 @@ jobs:
           MSYS2_ROOT: ${{ steps.msys2.outputs.msys2-location }}
           GHC_ROOT: ${{ steps.ghc-root.outputs.root }}
         run: |
-          set "PATH=%MSYS2_ROOT%\mingw64\bin;%PATH%"
+          set "PATH=%MSYS2_ROOT%\ucrt64\bin;%PATH%"
           mkdir QuantLib-src\build
           cd QuantLib-src\build
           cmake -G Ninja ^
@@ -172,7 +172,7 @@ jobs:
           MSYS2_ROOT: ${{ steps.msys2.outputs.msys2-location }}
         run: |
           function Find-Tool([string[]] $names) {
-            foreach ($dir in @("$env:GHC_ROOT\mingw\bin", "$env:MSYS2_ROOT\mingw64\bin")) {
+            foreach ($dir in @("$env:GHC_ROOT\mingw\bin", "$env:MSYS2_ROOT\ucrt64\bin")) {
               foreach ($n in $names) { if (Test-Path "$dir\$n") { return "$dir\$n" } }
             }
           }
@@ -187,7 +187,7 @@ jobs:
           }
           Find-Tools
           if (-not $strip -or -not $nm -or -not $objdump) {
-            & "$env:MSYS2_ROOT\usr\bin\bash.exe" -lc "pacman -S --noconfirm --needed mingw-w64-x86_64-llvm-tools"
+            & "$env:MSYS2_ROOT\usr\bin\bash.exe" -lc "pacman -S --noconfirm --needed mingw-w64-ucrt-x86_64-llvm-tools"
             Find-Tools
           }
           if (-not $strip -or -not $nm -or -not $objdump) { throw "No strip/nm/objdump tool found" }

@@ -9,7 +9,7 @@ All paths below are relative to the repo root.
 
 ## Prerequisites
 
-QuantLib 1.44 by default (1.43 remains supported), GHCup, GHC 9.10.3 and Cabal are expected to be installed. `cabal.project` pins dependencies to Stackage lts-24.56; README.md's "Pinned dependencies" lists the other project files. The GHC 8.10 compatibility gate uses the repository's Docker Compose setup below.
+QuantLib 1.44.1 by default (1.43 remains supported), GHCup, GHC 9.10.3 and Cabal are expected to be installed. `cabal.project` pins dependencies to Stackage lts-24.56; README.md's "Pinned dependencies" lists the other project files. The GHC 8.10 compatibility gate uses the repository's Docker Compose setup below.
 
 ## Launcher
 

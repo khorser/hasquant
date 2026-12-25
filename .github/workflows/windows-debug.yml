@@ -33,7 +33,7 @@ jobs:
     runs-on: windows-latest
 
     env:
-      QL_VERSION: "1.44"
+      QL_VERSION: "1.44.1"
       BOOST_INC: ${{ github.workspace }}\boost-inc
       QL_INSTALL: ${{ github.workspace }}\QuantLib-ghc
       GHC_VERSION: ${{ inputs.ghc }}
@@ -63,16 +63,16 @@ jobs:
         id: msys2
         uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: true
           install: >-
-            mingw-w64-x86_64-boost
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-ninja
+            mingw-w64-ucrt-x86_64-boost
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
 
       - name: Report the MSYS2 boost version
         shell: msys2 {0}
-        run: pacman -Qi mingw-w64-x86_64-boost | head -5
+        run: pacman -Qi mingw-w64-ucrt-x86_64-boost | head -5
 
       - name: Expose Boost headers only
         shell: cmd
@@ -80,7 +80,7 @@ jobs:
           MSYS2_ROOT: ${{ steps.msys2.outputs.msys2-location }}
         run: |
           mkdir "%BOOST_INC%"
-          mklink /J "%BOOST_INC%\boost" "%MSYS2_ROOT%\mingw64\include\boost"
+          mklink /J "%BOOST_INC%\boost" "%MSYS2_ROOT%\ucrt64\include\boost"
 
       # Deliberately NOT windows.yml's key any more: that job now builds QuantLib with
       # BOOST_MATH_PROMOTE_DOUBLE_POLICY=false, which is the very behaviour this probe
@@ -108,7 +108,7 @@ jobs:
           MSYS2_ROOT: ${{ steps.msys2.outputs.msys2-location }}
           GHC_ROOT: ${{ steps.ghc-root.outputs.root }}
         run: |
-          set "PATH=%MSYS2_ROOT%\mingw64\bin;%PATH%"
+          set "PATH=%MSYS2_ROOT%\ucrt64\bin;%PATH%"
           mkdir QuantLib-src\build
           cd QuantLib-src\build
           cmake -G Ninja ^

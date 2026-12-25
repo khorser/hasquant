@@ -60,7 +60,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ql_version: ["1.43", "1.44"]
+        ql_version: ["1.43", "1.44.1"]
         ghc_version: ["8.10.6", "9.10.3", "9.12.5", "9.14.2"]
         boost_version: ${{ fromJSON(needs.resolve-boost.outputs.versions) }}
     steps:
@@ -120,7 +120,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ql_version: ["1.43", "1.44"]
+        ql_version: ["1.43", "1.44.1"]
         ghc_version: ["8.10.6", "9.10.3", "9.12.5", "9.14.2"]
         boost_version: ${{ fromJSON(needs.resolve-boost.outputs.versions) }}
     steps:

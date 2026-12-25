@@ -2,6 +2,7 @@
 
 Source: upstream tag `v1.44-rc` (`2897626`), compared with `v1.43`. The `v1.44` release
 (`ab4cb47`) differs from the RC only in `ql/version.hpp`, so this audit applies unchanged.
+`v1.44.1` changes only `PeriodParser` internals and the version, so it applies there too.
 `ql-methods-1.44.txt` is extracted from the complete RC header tree with
 `dump_signatures.py`; `reconcile_signatures.py` carries the curated 1.43 statuses.
 The extractor filters deprecated and duplicate inherited methods; out-of-line template
