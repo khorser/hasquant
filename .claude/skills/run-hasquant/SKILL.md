@@ -30,7 +30,7 @@ python3 tools/check-yoy-upstream-copies.py  # cbits copies of upstream YoY code 
 Plain `make` uses the `quantlib-config` on `PATH`; `brew unlink quantlib` removes it. Pick a
 QuantLib with `QUANTLIB_CONFIG=<prefix>/bin/quantlib-config` (or raw `QL_CFLAGS`) and give each one
 its own `OBJDIR` so switching does not rebuild everything (`-MD` tracks QuantLib headers). `./q m`,
-`M` and `h` do this for Homebrew, the own install (`QL_OWN`, default `~/opt/quantlib-1.44`) and a
+`M` and `h` do this for Homebrew, the own install (`QL_OWN`, default `~/opt/quantlib-1.44.1`) and a
 head checkout (`QL_HEAD`, default `~/Src/QuantLib`; a header-only cmake configure under
 `cobj/head-<checkout>/` supplies `ql/config.hpp`). The head action builds whatever the checkout
 holds; pull it first. Use the same QuantLib installation as `cabal.project.local` to keep header
