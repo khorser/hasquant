@@ -12,7 +12,7 @@ T|build + test with trackAllocations (rm build/cbits after flag changes)
 e|run example
 E|run example with trackAllocations
 r|repl lib:hasquant
-g|build + test with GHC 9.12.4
+g|build + test with GHC 9.12.5
 f|final gate: flagged build via quiet-build.py
 m|make: cbits compile check, Homebrew QuantLib
 M|make: cbits compile check, own QuantLib (QL_OWN)
@@ -56,8 +56,8 @@ run() {
     e) cabal run hasquant_example -f buildExample "$@" ;;
     E) cabal run hasquant_example -f buildExample -f trackAllocations "$@" ;;
     r) cabal repl lib:hasquant "$@" ;;
-    g) cabal build all -v2 -w ghc-9.12.4 --enable-tests -f buildExample -f buildSofrXva "$@" &&
-       cabal run -w ghc-9.12.4 hasquant_test --enable-tests "$@" -- --skip=LONG ;;
+    g) cabal build all -v2 -w ghc-9.12.5 --enable-tests -f buildExample -f buildSofrXva "$@" &&
+       cabal run -w ghc-9.12.5 hasquant_test --enable-tests "$@" -- --skip=LONG ;;
     f) tools/quiet-build.py cabal build all --enable-tests -f buildExample -f buildSofrXva "$@" ;;
     m) make OBJDIR=cobj/brew QUANTLIB_CONFIG="$QL_BREW/bin/quantlib-config" "$@" ;;
     M) make OBJDIR=cobj/own QUANTLIB_CONFIG="$QL_OWN/bin/quantlib-config" "$@" ;;

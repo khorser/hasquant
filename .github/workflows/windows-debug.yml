@@ -22,7 +22,7 @@ on:
         description: GHC whose bundled clang++/libc++ toolchain to build against
         type: choice
         default: "9.10.3"
-        options: ["9.10.3", "9.14.1"]
+        options: ["9.10.3", "9.14.2"]
       hasquant:
         description: Also build lib:hasquant and run the test body through it
         type: boolean
