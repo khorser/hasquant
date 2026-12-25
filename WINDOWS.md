@@ -4,12 +4,12 @@ GHC and MSYS2 C++ toolchains are ABI-incompatible:
 
 - **GHC's bundled toolchain** (`h:\ghc-9.10.3\mingw\`) — Clang 14.0.6 with
   **libc++**. GHC's RTS was built with it.
-- **MSYS2's toolchain** (`h:\msys64\mingw64\`) — GCC with **libstdc++**;
+- **MSYS2's toolchain** (`h:\msys64\ucrt64\`) — GCC with **libstdc++**;
   use only its Boost headers.
 
 Build QuantLib, the shim, and the executable with **GHC's `clang++`**.
 
-Install `cmake`, `ninja`, and `boost`, or expose only MSYS2's Boost headers. Do not add all of `h:\msys64\mingw64\include`: its `math.h` and `stdlib.h` shadow libc++ headers and break QuantLib overload resolution.
+Install `cmake`, `ninja`, and `boost`, or expose only MSYS2's Boost headers. Do not add all of `h:\msys64\ucrt64\include`: its `math.h` and `stdlib.h` shadow libc++ headers and break QuantLib overload resolution.
 
 ## Paths used below
 
@@ -24,13 +24,13 @@ Replace these paths for your setup. `cmd` uses backslashes; CMake and `-optcxx`/
 ## Prerequisites
 
 - GHC 9.10.3 and `cabal.exe`; GHC includes the required Clang/libc++ toolchain. GHC 9.14.1 was also tested.
-- QuantLib 1.43 source at `h:\QuantLib-1.43`.
+- QuantLib 1.44.1 source at `h:\QuantLib-1.44.1`.
 
 ### If you have MSYS2 installed
 
 - Install extra packages:
   ```
-  pacman -S mingw-w64-x86_64-boost mingw-w64-x86_64-cmake mingw-w64-x86_64-ninja
+  pacman -S mingw-w64-ucrt-x86_64-boost mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja
   ```
 
 ### Without MSYS
@@ -45,7 +45,7 @@ In a non-elevated `cmd`:
 
 ```
 mkdir h:\boost-inc
-mklink /J h:\boost-inc\boost h:\msys64\mingw64\include\boost
+mklink /J h:\boost-inc\boost h:\msys64\ucrt64\include\boost
 ```
 
 ### Without MSYS2
@@ -56,10 +56,10 @@ Ensure `h:\boost-inc` contains `boost\version.hpp`.
 
 ### MSYS2
 
-In `MSYS2 MINGW64`:
+In `MSYS2 UCRT64`:
 
 ```
-cd h:/QuantLib-1.43/build
+cd h:/QuantLib-1.44.1/build
 cmake -G Ninja \
   -DCMAKE_CXX_COMPILER=h:/ghc-9.10.3/mingw/bin/clang++.exe \
   -DCMAKE_BUILD_TYPE=Release \
@@ -75,7 +75,7 @@ ninja install
 ### Without MSYS2
 
 ```
-cd /c h:\QuantLib-1.43\build
+cd /c h:\QuantLib-1.44.1\build
 
 h:\cmake-4.4.2-windows-x86_64\bin\cmake.exe -G Ninja ^
   -DCMAKE_CXX_COMPILER=h:/ghc-9.10.3/mingw/bin/clang++.exe ^
